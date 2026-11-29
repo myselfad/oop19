@@ -1,0 +1,129 @@
+:root {
+  --bg: #0b0f17;
+  --surface: #131926;
+  --surface-hover: #1a2233;
+  --border: #263147;
+  --text: #e6edf7;
+  --muted: #64748b;
+  --accent: #3b82f6;
+  --green: #16a34a;
+  --green-hover: #15803d;
+  --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.row:hover {
+  background: var(--surface-hover);
+  border-color: #3b4b6b;
+}
+
+.row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.num {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  padding-left: 2px;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 112px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.copy-btn:hover {
+  background: #2563eb;
+}
+
+.copy-btn:active {
+  transform: scale(0.98);
+}
+
+.copy-btn.copied {
+  background: var(--green);
+}
+
+.copy-btn.copied:hover {
+  background: var(--green-hover);
+}
+
+.code-preview {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--muted);
+  background: #0d121c;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 6px 10px;
+  max-height: 44px;
+  overflow: auto;
+  white-space: pre;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+.code-preview::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.code-preview::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
