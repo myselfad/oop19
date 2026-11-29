@@ -57,6 +57,9 @@
     const li = document.createElement('li');
     li.className = 'row';
 
+    const topDiv = document.createElement('div');
+    topDiv.className = 'row-top';
+
     const numSpan = document.createElement('span');
     numSpan.className = 'num';
     numSpan.textContent = id;
@@ -68,9 +71,16 @@
     btn.setAttribute('aria-label', 'Copy code ' + id);
     btn.addEventListener('click', () => handleCopy(id, btn));
 
+    topDiv.appendChild(numSpan);
+    topDiv.appendChild(btn);
+
+    const preview = document.createElement('pre');
+    preview.className = 'code-preview';
+    preview.textContent = window.PRACTICALS[id].code.split('\n').slice(0, 8).join('\n');
+
     buttons[id] = btn;
-    li.appendChild(numSpan);
-    li.appendChild(btn);
+    li.appendChild(topDiv);
+    li.appendChild(preview);
     listEl.appendChild(li);
   }
 
