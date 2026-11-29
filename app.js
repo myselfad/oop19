@@ -62,7 +62,7 @@
 
     const numSpan = document.createElement('span');
     numSpan.className = 'num';
-    numSpan.textContent = id;
+    numSpan.textContent = id + '. ' + window.PRACTICALS[id].title;
 
     const btn = document.createElement('button');
     btn.type = 'button';
