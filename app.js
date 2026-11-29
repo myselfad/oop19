@@ -74,13 +74,8 @@
     topDiv.appendChild(numSpan);
     topDiv.appendChild(btn);
 
-    const preview = document.createElement('pre');
-    preview.className = 'code-preview';
-    preview.textContent = window.PRACTICALS[id].code.split('\n').slice(0, 8).join('\n');
-
     buttons[id] = btn;
     li.appendChild(topDiv);
-    li.appendChild(preview);
     listEl.appendChild(li);
   }
 
